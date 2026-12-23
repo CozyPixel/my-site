@@ -1,133 +1,459 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Qwen Mist Oracle 🌲🌫️</title>
-    <style>
-        body {
-            margin: 0; padding: 0;
-            display: flex; justify-content: center; align-items: center;
-            height: 100vh; width: 100vw; overflow: hidden;
-            background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), 
-                              url('image_113779.jpg'); 
-            background-size: cover; background-position: center;
-            color: #f0f0f0; font-family: 'Segoe UI', sans-serif;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bogdan Grebenyuk — SEO, Linkbuilding & AI Automation</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121721;
+      --surface-hover: #171e2b;
+      --text: #eef2f6;
+      --muted: #93a0b4;
+      --accent: #e6c280;       /* тёплое шампанское / золото */
+      --accent-soft: rgba(230, 194, 128, 0.12);
+      --pine: #3b7a5e;         /* приглушённая хвоя */
+      --border: #202938;
+      --radius: 14px;
+    }
 
-        .app-container { display: flex; flex-direction: column; align-items: center; gap: 20px; width: 95%; max-width: 650px; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        .header-card {
-            background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1); padding: 15px 40px; 
-            border-radius: 50px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        h1 {
-            font-size: 1.4rem; margin: 0;
-            background: linear-gradient(90deg, #dcdde1, #7f8c8d); 
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            text-transform: uppercase; letter-spacing: 4px; font-weight: 300;
-        }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(230, 194, 128, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 10%, rgba(59, 122, 94, 0.12), transparent 42%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 48px 20px 64px;
+    }
 
-        .chat-box {
-            width: 100%; background: rgba(15, 20, 25, 0.8);
-            backdrop-filter: blur(25px); border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 30px; display: flex; flex-direction: column;
-            height: 65vh; box-shadow: 0 25px 80px rgba(0, 0, 0, 0.8);
-            overflow: hidden;
-        }
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
 
-        #messages { flex: 1; padding: 25px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
-        .msg { max-width: 80%; padding: 14px 20px; border-radius: 20px; font-size: 0.95rem; line-height: 1.6; animation: fadeIn 0.4s ease; }
-        
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+    }
 
-        .user { align-self: flex-end; background: #2f3640; color: #fff; border-bottom-right-radius: 4px; }
-        .bot { align-self: flex-start; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255,255,255,0.1); border-bottom-left-radius: 4px; }
+    /* Тонкая верхняя новогодняя полоска */
+    .garland-line {
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--pine) 25%,
+        var(--accent) 50%,
+        var(--pine) 75%,
+        transparent
+      );
+      opacity: 0.7;
+      margin-bottom: 36px;
+      border-radius: 2px;
+    }
 
-        .input-area { padding: 20px; background: rgba(0, 0, 0, 0.4); display: flex; gap: 12px; }
-        input { flex: 1; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); padding: 14px 22px; border-radius: 30px; color: white; outline: none; }
-        button { background: #dcdde1; border: none; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-        button svg { fill: #2f3640; width: 22px; height: 22px; }
-    </style>
+    header {
+      margin-bottom: 44px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(230, 194, 128, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .role {
+      font-size: 1.15rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .bio {
+      color: var(--muted);
+      max-width: 640px;
+      font-size: 1rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0e14;
+    }
+
+    .btn-primary:hover {
+      background: #f0d297;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    section {
+      margin-bottom: 42px;
+    }
+
+    h2 {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Стек */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.86rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    /* Карточки опыта и проектов */
+    .stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+
+    a.card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    a.card:hover {
+      background: var(--surface-hover);
+      border-color: rgba(230, 194, 128, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .card-meta {
+      font-size: 0.83rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .card-sub {
+      font-size: 0.85rem;
+      color: #6e7d94;
+      margin-top: 8px;
+    }
+
+    footer {
+      margin-top: 52px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .snow-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .snow-toggle:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+  </style>
 </head>
 <body>
+  <canvas id="snow-canvas"></canvas>
 
-    <div class="app-container">
-        <div class="header-card"><h1>MIST ORACLE</h1></div>
-        <div class="chat-box">
-            <div id="messages">
-                <div class="msg bot">Привет, Богдан. Оракул готов слушать. Если туман долго не рассеивается — просто подожди, я просыпаюсь.</div>
-            </div>
-            <div class="input-area">
-                <input type="text" id="userInput" placeholder="Напиши что-нибудь..." onkeypress="if(event.key==='Enter') sendMessage()">
-                <button onclick="sendMessage()">
-                    <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path></svg>
-                </button>
-            </div>
+  <div class="container">
+    <div class="garland-line"></div>
+
+    <header>
+      <div class="badge">❄ Открыт к проектам и удалёнке · 2026/2027</div>
+      <h1>Bogdan Grebenyuk</h1>
+      <div class="role">SEO / Link Building Specialist &amp; AI Automation</div>
+      <p class="bio">
+        Помогаю IT, e-commerce и digital-проектам усиливать органику на европейском рынке
+        и автоматизировать рутину с помощью n8n, Python и LLM.
+        Фокус — на понятном результате без лишней воды.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://t.me/ТВОЙ_НИК" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a class="btn btn-secondary" href="https://github.com/CozyPixel" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-secondary" href="mailto:ТВОЙ@EMAIL.COM">Email</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Инструменты и стек</h2>
+      <div class="skills-grid">
+        <span class="tag">SEO &amp; Link Building (EU)</span>
+        <span class="tag">Ahrefs</span>
+        <span class="tag">Crowd Marketing</span>
+        <span class="tag">Reddit / HARO</span>
+        <span class="tag">Outreach</span>
+        <span class="tag">n8n</span>
+        <span class="tag">Python / Groq API</span>
+        <span class="tag">Google Sheets &amp; Docs</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Проекты на GitHub</h2>
+      <div class="stack">
+        <a class="card" href="https://github.com/CozyPixel/ai-seo-content-batcher" target="_blank" rel="noopener">
+          <div class="card-top">
+            <span class="card-title">ai-seo-content-batcher</span>
+            <span class="card-meta">GitHub →</span>
+          </div>
+          <p>Автоматизация пакетной генерации и обработки SEO-контента с интеграцией Groq API.</p>
+        </a>
+
+        <a class="card" href="https://github.com/CozyPixel/ai-hr-command-center" target="_blank" rel="noopener">
+          <div class="card-top">
+            <span class="card-title">ai-hr-command-center</span>
+            <span class="card-meta">GitHub →</span>
+          </div>
+          <p>Инструмент для автоматизации HR-задач, фильтрации и обработки данных кандидатов.</p>
+        </a>
+
+        <a class="card" href="https://github.com/CozyPixel/ai-log-analyst" target="_blank" rel="noopener">
+          <div class="card-top">
+            <span class="card-title">ai-log-analyst</span>
+            <span class="card-meta">GitHub →</span>
+          </div>
+          <p>Разбор и анализ технических логов с помощью AI для быстрого поиска проблем.</p>
+        </a>
+
+        <a class="card" href="https://github.com/CozyPixel/organizer" target="_blank" rel="noopener">
+          <div class="card-top">
+            <span class="card-title">organizer</span>
+            <span class="card-meta">GitHub →</span>
+          </div>
+          <p>Небольшой личный инструмент для систематизации задач и рабочих процессов.</p>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Опыт работы</h2>
+      <div class="stack">
+        <div class="card">
+          <div class="card-top">
+            <span class="card-title">Зіма</span>
+            <span class="card-meta">Linkbuilding &amp; Crowd</span>
+          </div>
+          <p>Полный цикл линкбилдинга и крауд-маркетинга, работа с донорами, отчётностью и качеством ссылочного профиля.</p>
         </div>
-    </div>
 
-    <script>
-        // ВСТАВЬ СЮДА СВОЙ ТОКЕН hf_...
-        const HF_TOKEN = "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";
+        <div class="card">
+          <div class="card-top">
+            <span class="card-title">Lightlinks</span>
+            <span class="card-meta">Crowd Marketing</span>
+          </div>
+          <p>Размещение ссылок и нативных упоминаний для продвижения проектов под разные ниши.</p>
+        </div>
 
-        async function sendMessage() {
-            const input = document.getElementById('userInput');
-            const text = input.value.trim();
-            if (!text) return;
+        <div class="card">
+          <div class="card-top">
+            <span class="card-title">Ads Approved</span>
+            <span class="card-meta">Web &amp; Operations</span>
+          </div>
+          <p>Создание сайтов и оптимизация внутренних операционных процессов.</p>
+        </div>
+      </div>
+    </section>
 
-            addMessage(text, 'user');
-            input.value = "";
-            const botMsgDiv = addMessage("Туман сгущается...", 'bot');
+    <footer>
+      <span>© 2026–2027 Bogdan Grebenyuk · С наступающим 🎄</span>
+      <button class="snow-toggle" id="snow-btn" type="button">Выключить снег</button>
+    </footer>
+  </div>
 
-            try {
-                const response = await fetch(
-                    "https://api-inference.huggingface.co/models/Qwen/Qwen2.5-72B-Instruct",
-                    {
-                        headers: { 
-                            "Authorization": `Bearer ${HF_TOKEN}`,
-                            "Content-Type": "application/json" 
-                        },
-                        method: "POST",
-                        body: JSON.stringify({ 
-                            inputs: text,
-                            parameters: { max_new_tokens: 1000, temperature: 0.7 },
-                            options: { wait_for_model: true } 
-                        }),
-                    }
-                );
+  <script>
+    const canvas = document.getElementById("snow-canvas");
+    const ctx = canvas.getContext("2d");
+    const btn = document.getElementById("snow-btn");
 
-                const result = await response.json();
-                
-                let answer = "";
-                if (Array.isArray(result) && result[0].generated_text) {
-                    answer = result[0].generated_text;
-                } else if (result.generated_text) {
-                    answer = result.generated_text;
-                } else if (result.error) {
-                    answer = "Ошибка оракула: " + result.error;
-                } else {
-                    answer = "Оракул задумался и промолчал...";
-                }
+    let w, h, flakes = [], running = true, animId;
 
-                botMsgDiv.innerText = answer;
-            } catch (e) {
-                botMsgDiv.innerText = "Ошибка сети. Попробуй VPN или отключи AdBlock.";
-                console.error("DEBUG:", e);
-            }
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+
+    function initFlakes() {
+      const count = Math.min(45, Math.floor(window.innerWidth / 30));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.8 + 0.8,
+        speed: Math.random() * 0.45 + 0.2,
+        drift: Math.random() * 0.4 - 0.2,
+        alpha: Math.random() * 0.45 + 0.15
+      }));
+    }
+
+    function draw() {
+      if (!running) return;
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(235, 240, 250, ${f.alpha})`;
+        ctx.fill();
+
+        f.y += f.speed;
+        f.x += f.drift;
+
+        if (f.y > h + 5) {
+          f.y = -5;
+          f.x = Math.random() * w;
         }
+        if (f.x > w + 5) f.x = -5;
+        if (f.x < -5) f.x = w + 5;
+      }
+      animId = requestAnimationFrame(draw);
+    }
 
-        function addMessage(text, type) {
-            const div = document.createElement('div');
-            div.className = `msg ${type}`;
-            div.innerText = text;
-            const msgs = document.getElementById('messages');
-            msgs.appendChild(div);
-            msgs.scrollTop = msgs.scrollHeight;
-            return div;
-        }
-    </script>
+    btn.addEventListener("click", () => {
+      running = !running;
+      if (running) {
+        btn.textContent = "Выключить снег";
+        draw();
+      } else {
+        cancelAnimationFrame(animId);
+        ctx.clearRect(0, 0, w, h);
+        btn.textContent = "Включить снег";
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      resize();
+      initFlakes();
+    });
+
+    resize();
+    initFlakes();
+    draw();
+  </script>
 </body>
 </html>
