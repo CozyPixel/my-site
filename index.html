@@ -6,15 +6,15 @@
   <title>Bogdan Grebenyuk — SEO, Link Building & AI Automation</title>
   <style>
     :root {
-      --bg: #0b0e14;
-      --surface: #121721;
-      --surface-hover: #171e2b;
+      --bg: #0d0f12;
+      --surface: rgba(18, 22, 27, 0.78);
+      --surface-hover: rgba(28, 34, 42, 0.9);
       --text: #eef2f6;
-      --muted: #93a0b4;
-      --accent: #e6c280;
-      --accent-soft: rgba(230, 194, 128, 0.12);
-      --pine: #3b7a5e;
-      --border: #202938;
+      --muted: #9aa4b2;
+      --accent: #cfd6df;
+      --accent-soft: rgba(207, 214, 223, 0.12);
+      --border: rgba(207, 214, 223, 0.16);
+      --border-hover: rgba(238, 242, 246, 0.42);
       --radius: 14px;
     }
 
@@ -31,14 +31,41 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 15% 0%, rgba(230, 194, 128, 0.08), transparent 40%),
-        radial-gradient(circle at 85% 10%, rgba(59, 122, 94, 0.12), transparent 42%);
       color: var(--text);
       line-height: 1.65;
       min-height: 100vh;
       overflow-x: hidden;
-      padding: 48px 20px 64px;
+      padding: 52px 20px 68px;
+      position: relative;
+    }
+
+    /* Туманный хвойный фон + дымка для контраста */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(13, 15, 18, 0.42) 0%,
+          rgba(13, 15, 18, 0.72) 45%,
+          rgba(11, 13, 16, 0.95) 100%
+        ),
+        url("./forest-bg.jpg") center top / cover no-repeat;
+      filter: grayscale(100%) contrast(1.06);
+      transform: scale(1.03);
+    }
+
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at 50% 18%,
+        rgba(220, 227, 236, 0.08),
+        transparent 58%
+      );
     }
 
     #snow-canvas {
@@ -57,20 +84,16 @@
       margin: 0 auto;
     }
 
-    .garland-line {
-      height: 2px;
+    .mist-line {
+      height: 1px;
       width: 100%;
       background: linear-gradient(
         90deg,
         transparent,
-        var(--pine) 25%,
-        var(--accent) 50%,
-        var(--pine) 75%,
+        rgba(207, 214, 223, 0.45) 50%,
         transparent
       );
-      opacity: 0.7;
       margin-bottom: 36px;
-      border-radius: 2px;
     }
 
     header {
@@ -84,23 +107,25 @@
       font-size: 0.82rem;
       color: var(--accent);
       background: var(--accent-soft);
-      border: 1px solid rgba(230, 194, 128, 0.25);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
       padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 18px;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 2.75rem);
-      font-weight: 700;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 650;
       letter-spacing: -0.03em;
-      line-height: 1.15;
+      line-height: 1.12;
       margin-bottom: 10px;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
     }
 
     .role {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       color: var(--accent);
       font-weight: 500;
       margin-bottom: 16px;
@@ -128,16 +153,16 @@
       font-size: 0.92rem;
       font-weight: 500;
       text-decoration: none;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: #0b0e14;
+      background: #e3e8ef;
+      color: #0d0f12;
     }
 
     .btn-primary:hover {
-      background: #f0d297;
+      background: #ffffff;
       transform: translateY(-1px);
     }
 
@@ -146,14 +171,14 @@
     }
 
     h2 {
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       color: var(--muted);
       margin-bottom: 18px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     h2::after {
@@ -171,9 +196,10 @@
 
     .tag {
       font-size: 0.86rem;
-      color: var(--text);
+      color: var(--accent);
       background: var(--surface);
       border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
       padding: 6px 12px;
       border-radius: 8px;
     }
@@ -188,6 +214,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px 22px;
+      backdrop-filter: blur(10px);
       transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
     }
 
@@ -199,7 +226,7 @@
 
     a.card:hover {
       background: var(--surface-hover);
-      border-color: rgba(230, 194, 128, 0.5);
+      border-color: var(--border-hover);
       transform: translateY(-2px);
     }
 
@@ -220,7 +247,7 @@
 
     .card-meta {
       font-size: 0.83rem;
-      color: var(--accent);
+      color: var(--muted);
       white-space: nowrap;
     }
 
@@ -243,10 +270,10 @@
     }
 
     .snow-toggle {
-      background: none;
+      background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 5px 10px;
+      color: var(--accent);
+      padding: 5px 11px;
       border-radius: 8px;
       font-size: 0.8rem;
       cursor: pointer;
@@ -254,19 +281,21 @@
     }
 
     .snow-toggle:hover {
-      color: var(--accent);
-      border-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--border-hover);
     }
   </style>
 </head>
 <body>
+  <div class="bg-layer" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
   <canvas id="snow-canvas"></canvas>
 
   <div class="container">
-    <div class="garland-line"></div>
+    <div class="mist-line"></div>
 
     <header>
-      <div class="badge">❄ Open to remote roles &amp; projects · 2026/2027</div>
+      <div class="badge">Open to remote roles &amp; projects · 2026/2027</div>
       <h1>Bogdan Grebenyuk</h1>
       <div class="role">SEO / Link Building Specialist &amp; AI Automation</div>
       <p class="bio">
@@ -360,7 +389,7 @@
     </section>
 
     <footer>
-      <span>© 2026–2027 Bogdan Grebenyuk · Happy Holidays 🎄</span>
+      <span>© 2026–2027 Bogdan Grebenyuk</span>
       <button class="snow-toggle" id="snow-btn" type="button">Disable snow</button>
     </footer>
   </div>
@@ -378,14 +407,14 @@
     }
 
     function initFlakes() {
-      const count = Math.min(45, Math.floor(window.innerWidth / 30));
+      const count = Math.min(55, Math.floor(window.innerWidth / 28));
       flakes = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: Math.random() * 1.8 + 0.8,
-        speed: Math.random() * 0.45 + 0.2,
-        drift: Math.random() * 0.4 - 0.2,
-        alpha: Math.random() * 0.45 + 0.15
+        r: Math.random() * 1.9 + 0.8,
+        speed: Math.random() * 0.42 + 0.18,
+        drift: Math.random() * 0.35 - 0.17,
+        alpha: Math.random() * 0.42 + 0.16
       }));
     }
 
@@ -395,7 +424,7 @@
       for (const f of flakes) {
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(235, 240, 250, ${f.alpha})`;
+        ctx.fillStyle = `rgba(232, 238, 246, ${f.alpha})`;
         ctx.fill();
 
         f.y += f.speed;
